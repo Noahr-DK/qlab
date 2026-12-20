@@ -1,0 +1,17 @@
+{
+  "name": "Q Lab",
+  "short_name": "Q Lab",
+  "description": "Din egen træningslog. Alt gemmes lokalt på telefonen.",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100D0A",
+  "theme_color": "#100D0A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
