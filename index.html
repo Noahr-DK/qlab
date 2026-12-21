@@ -138,7 +138,10 @@ small{font-size:13px}
 .ex{background:var(--s1);border-radius:var(--r);margin-bottom:12px;border:1px solid rgba(255,255,255,.04);overflow:hidden}
 .ss{border-radius:calc(var(--r) + 6px);margin-bottom:12px;padding:0 6px 0;background:linear-gradient(180deg,rgba(255,122,31,.16),rgba(255,122,31,.05));border:1px solid rgba(255,122,31,.3)}
 .ss .ex{margin-bottom:6px}
-.ssh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:var(--or2);padding:10px 12px 8px}
+.ssh{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:750;color:var(--or2);padding:10px 12px 8px}
+.ssh small{width:100%;font-weight:500;color:var(--mu);font-size:12px}
+.lk{display:flex;align-items:center;justify-content:center;gap:6px;margin:-2px auto 14px;min-height:36px;padding:0 14px;border-radius:18px;color:var(--mu);font-size:13px;font-weight:650;border:1px dashed var(--s3)}
+.lk.un{color:var(--or2);border-color:rgba(255,122,31,.35);margin:0 auto 8px}
 .exh{display:flex;align-items:flex-start;gap:6px;padding:16px 6px 8px 18px}
 .exh .t{flex:1}
 .exh b{display:block;font-size:19px;font-weight:750;line-height:1.25}
@@ -227,7 +230,7 @@ body.kb #dock{display:none}
 .cdot{width:10px;height:10px;border-radius:50%;flex:none}
 .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center;color:transparent;flex:none}
 .pkr.on .ck{background:var(--or);border-color:var(--or);color:#1D0E02}
-.pkb{display:flex;gap:10px;flex:none;padding-top:10px}
+.pkb{display:flex;flex-wrap:wrap;gap:10px;flex:none;padding-top:10px}
 .pkb:empty{display:none}
 </style>
 <style>
@@ -639,7 +642,10 @@ async function startWorkout(rid,fromW){ if(DB.active&&getW(DB.active)){ const k=
  DB.workouts.push(w); DB.active=w.id; save(true); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} nav.stack=[{v:'workout',id:w.id}]; render(true); }
 const blocks=items=>{ const out=[]; items.forEach((it,i)=>{ const l=out[out.length-1]; if(it.group&&l&&l.g===it.group) l.idx.push(i); else out.push({g:it.group||null,idx:[i]}); }); let L=0; for(const b of out){ if(b.g&&b.idx.length>1) b.L=String.fromCharCode(65+L++); } return out; };
 const isSS=(o,i)=>{ const g=o.items[i].group; return !!g&&(o.items[i-1]?.group===g||o.items[i+1]?.group===g); };
-function exList(k,o){ return blocks(o.items).map(b=>{ const cards=b.idx.map((i,j)=>exCard(k,o,i,b.L?b.L+(j+1):'')).join(''); return b.L?`<div class="ss"><div class="ssh">${ic('link',15)} Supersæt ${b.L}</div>${cards}</div>`:cards; }).join(''); }
+function exList(k,o){ const bl=blocks(o.items), dd=`data-k="${k}" data-id="${o.id}"`; return bl.map((b,bi)=>{ const cards=b.idx.map((i,j)=>exCard(k,o,i,b.L?b.L+(j+1):'')+(b.L&&j<b.idx.length-1?`<button class="lk un" data-a="unlink" ${dd} data-i="${i}">${ic('x',14)} Del supersættet her</button>`:'')).join(''); const blk=b.L?`<div class="ss"><div class="ssh">${ic('link',15)} Supersæt ${b.L}<small>Tag ét sæt af hver øvelse, pausen starter efter den sidste</small></div>${cards}</div>`:cards; return blk+(bi<bl.length-1?`<button class="lk" data-a="link" ${dd} data-i="${b.idx[b.idx.length-1]}">${ic('link',14)} Lav supersæt med næste</button>`:''); }).join(''); }
+function linkAt(o,i){ const its=o.items, it=its[i], nx=its[i+1]; if(!it||!nx) return; const g=(isSS(o,i)&&it.group)||(isSS(o,i+1)&&nx.group)||uid(), old=nx.group; if(old&&old!==g&&isSS(o,i+1)) its.forEach(x=>{ if(x.group===old) x.group=g; }); it.group=g; nx.group=g; }
+A.link=d=>{ linkAt(OBJ(d.k,d.id),+d.i); save(); render(); toast('Supersæt lavet'); };
+A.unlink=d=>{ const its=OBJ(d.k,d.id).items, i=+d.i, g=its[i].group; if(!g) return; const after=[], before=[]; for(let j=i+1; its[j]&&its[j].group===g; j++) after.push(its[j]); for(let j=i; j>=0&&its[j].group===g; j--) before.push(its[j]); const ng=after.length>1?uid():null; after.forEach(x=>x.group=ng); if(before.length<2) before.forEach(x=>x.group=null); save(); render(); };
 const OBJ=(k,id)=>k==='w'?getW(id):getR(id);
 function exCard(k,o,i,lab){ const it=o.items[i], e=EX(it.exId), ty=e.type, W=k==='w', act=W&&o.id===DB.active;
  const prev=lastSess(it.exId,W?o.start+1:Infinity,W?o.id:null), wk=prev?prev.sets.filter(work):[];
@@ -686,7 +692,7 @@ V.workout=v=>{ const w=getW(v.id); if(!w) return gone(); const act=w.id===DB.act
 const prCard=prs=>`<h2>Nye rekorder<small>${prs.length}</small></h2><div class="card">${prs.map(p=>`<button class="row" data-a="ex" data-id="${p.ex}"><span class="prs">${ic('star',18)}</span><span class="grow"><b>${esc(EX(p.ex).name)}</b><small class="mu">${p.k}</small></span><span class="v">${p.v}</span></button>`).join('')}</div>`;
 A.finish=async d=>{ const w=getW(d.id); if(!w) return; let open=0; for(const it of w.items){ const ty=EX(it.exId).type; for(const s of it.sets) if(!perf(s,ty)) open++; }
  const sug=w.items.some(it=>it.sets.some(s=>!perf(s,EX(it.exId).type)&&(s.pr!=null||s.pt!=null||s.pd!=null)));
- if(open){ const k=await ask('Afslut træningen?',`${open} sæt er ikke udfyldt.`,[{k:'drop',t:'Afslut og fjern dem',c:'pri'},...(sug?[{k:'fill',t:'Afslut og brug forslagene'}]:[]),{k:'no',t:'Fortsæt træningen'}]); if(k!=='drop'&&k!=='fill') return; if(k==='fill') for(const it of w.items) for(const s of it.sets) if(!perf(s,EX(it.exId).type)) for(const x of ['w','r','t','d']) if(s[x]==null&&s['p'+x]!=null) s[x]=s['p'+x]; }
+ if(open){ const k=await ask('Manglende vægt eller gentagelser',sug?`${open} sæt er ikke udfyldt. Skal Q Lab udfylde dem automatisk med målvægten og gentagelserne (fra rutinen eller sidste gang)?`:`${open} sæt er ikke udfyldt, og der er ingen mål at udfylde dem med. Afslutter du alligevel, gemmes kun de sæt, du har udfyldt.`,[...(sug?[{k:'fill',t:'Ja, udfyld automatisk',c:'pri'}]:[]),{k:'drop',t:'Afslut alligevel',c:sug?'':'pri'},{k:'no',t:'Fortsæt træning'}]); if(k!=='drop'&&k!=='fill') return; if(k==='fill') for(const it of w.items) for(const s of it.sets) if(!perf(s,EX(it.exId).type)) for(const x of ['w','r','t','d']) if(s[x]==null&&s['p'+x]!=null) s[x]=s['p'+x]; }
  for(const it of w.items){ const ty=EX(it.exId).type; it.sets=it.sets.filter(s=>perf(s,ty)); for(const s of it.sets){ s.done=true; delete s.pw; delete s.pr; delete s.pt; delete s.pd; delete s.tr; } }
  w.items=w.items.filter(it=>it.sets.length);
  if(!w.items.length){ const k=await ask('Intet logget','Der er ikke logget nogen sæt. Vil du slette træningen?',[{k:'del',t:'Slet træningen',c:'danger'},{k:'no',t:'Fortsæt træningen'}]); if(k==='del'){ DB.workouts=DB.workouts.filter(x=>x.id!==w.id); DB.active=null; stopRest(); save(true); nav.stack=[]; render(true); } else render(); return; }
@@ -706,7 +712,7 @@ A.xMenu=d=>{ XC={k:d.k,id:d.id,i:+d.i}; const o=OBJ(XC.k,XC.id), it=o.items[XC.i
  sheet(`<h3>${esc(e.name)}</h3><div class="mlist"><button data-a="xNote">${ic('note')} ${XC.k==='w'?'Note til i dag':'Note i rutinen'}</button>${ss||XC.i<o.items.length-1?`<button data-a="xSS">${ic('link')} ${ss?'Fjern fra supersæt':'Lav supersæt med næste øvelse'}</button>`:''}${XC.i>0?`<button data-a="xMove" data-d="-1">${ic('up')} Flyt op</button>`:''}${XC.i<o.items.length-1?`<button data-a="xMove" data-d="1"><span style="transform:rotate(180deg);display:flex">${ic('up')}</span> Flyt ned</button>`:''}<button data-a="pick" data-k="${XC.k}" data-id="${o.id}" data-rep="${XC.i}">${ic('swap')} Erstat øvelse</button>${e.type==='wr'?`<button data-a="xWarm">${ic('flame')} Lav opvarmningssæt</button>`:''}${e.eq==='bb'?`<button data-a="xPlates">${ic('plate')} Pladeberegner</button>`:''}<button data-a="xEdit">${ic('edit')} Rediger øvelsen</button><button class="danger" data-a="xRemove">${ic('trash')} Fjern fra ${XC.k==='w'?'træningen':'rutinen'}</button></div>`); };
 A.xNote=()=>{ const it=OBJ(XC.k,XC.id).items[XC.i]; sheet(`<h3>Note</h3><label class="in"><span>${esc(EX(it.exId).name)}</span><textarea id="xnt">${esc(it.note||'')}</textarea></label><button class="btn pri wide" data-a="xNoteS">Gem</button><p class="legal">Faste noter, der skal vises hver gang (fx sæde-indstilling), skriver du under “Rediger øvelsen”.</p>`); setTimeout(()=>$('#xnt')&&$('#xnt').focus(),300); };
 A.xNoteS=()=>{ OBJ(XC.k,XC.id).items[XC.i].note=$('#xnt').value.trim(); save(); closeSheet(); render(); };
-A.xSS=()=>{ const o=OBJ(XC.k,XC.id), its=o.items, i=XC.i, it=its[i]; if(isSS(o,i)){ const g=it.group; it.group=null; const rest=its.filter(x=>x.group===g); if(rest.length<2) rest.forEach(x=>x.group=null); } else { const nx=its[i+1]; if(!nx) return; const g=it.group||nx.group||uid(); const old=nx.group; if(old&&old!==g) its.forEach(x=>{ if(x.group===old) x.group=g; }); it.group=g; nx.group=g; } save(); closeSheet(); render(); };
+A.xSS=()=>{ const o=OBJ(XC.k,XC.id), its=o.items, i=XC.i, it=its[i]; if(isSS(o,i)){ const g=it.group; it.group=null; const rest=its.filter(x=>x.group===g); if(rest.length<2) rest.forEach(x=>x.group=null); } else linkAt(o,i); save(); closeSheet(); render(); };
 A.xMove=d=>{ const its=OBJ(XC.k,XC.id).items, i=XC.i, j=i+(+d.d); if(j<0||j>=its.length) return; [its[i],its[j]]=[its[j],its[i]]; save(); closeSheet(); render(); };
 A.xRemove=()=>{ const s=snap(), o=OBJ(XC.k,XC.id); o.items.splice(XC.i,1); save(); closeSheet(); render(); toast('Øvelsen er fjernet',{label:'Fortryd',fn:()=>undo(s)}); };
 A.xEdit=()=>exEdit(OBJ(XC.k,XC.id).items[XC.i].exId);
@@ -729,7 +735,7 @@ function pkRender(){ $('#pkc').innerHTML=[`<button class="chip ${!PK.cat?'on':''
  let h=''; if(!q&&!PK.cat){ const rec=recentEx(8).map(EX).filter(e=>!e.hidden); if(rec.length) h+=`<div class="lbl">Senest brugt</div>${rec.map(pkRow).join('')}<div class="lbl">Alle øvelser</div>`; }
  h+=list.map(pkRow).join('')||`<div class="empty"><p class="mu">Ingen øvelser fundet.</p><button class="btn pri" data-a="exNew">${ic('plus',18)} Opret “${esc(PK.q)}”</button></div>`;
  $('#pkl').innerHTML=h; pkBar(); }
-function pkBar(){ const n=PK.sel.length; $('#pkb').innerHTML=n?`<button class="btn pri grow" data-a="pkAdd">Tilføj ${n}</button>${n>1?`<button class="btn" data-a="pkAdd" data-ss="1">${ic('link',18)} Som supersæt</button>`:''}`:''; }
+function pkBar(){ const n=PK.sel.length; $('#pkb').innerHTML=n?`<button class="btn pri grow" data-a="pkAdd">Tilføj ${n}</button><button class="btn" data-a="pkAdd" data-ss="1" ${n>1?'':'disabled'}>${ic('link',18)} Som supersæt</button>${n<2?'<p class="legal" style="width:100%;margin:0">Vælg 2 eller flere for at lave et supersæt.</p>':''}`:''; }
 F.pkq=el=>{ PK.q=el.value; pkRender(); };
 A.pkCat=d=>{ PK.cat=d.c; pkRender(); };
 A.pkTog=d=>{ if(PK.rep!=null){ pkReplace(d.id); return; } const i=PK.sel.indexOf(d.id); if(i>=0) PK.sel.splice(i,1); else PK.sel.push(d.id); $$(`.pkr[data-id="${d.id}"]`).forEach(b=>b.classList.toggle('on',i<0)); pkBar(); };
