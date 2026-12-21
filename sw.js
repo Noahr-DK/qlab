@@ -1,6 +1,6 @@
 // Q Lab service worker: makes the app open instantly and work without signal in the gym.
 // Strategy: serve from cache first, then quietly fetch a fresh copy for next launch.
-const CACHE = 'qlab-v3';
+const CACHE = 'qlab-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -197,7 +197,8 @@ struct ImportMappingForm: View {
     var body: some View {
         let list = imp.parsed
         let ok = list.compactMap { $0 }
-        let gs = imp.groups(list)
+        let okv = ok.filter(Self.valid)
+        let gs = imp.groups(list).filter { $0.rows.contains(where: Self.valid) }
         Form {
             Section {
                 Text("\(imp.rows.count) rækker i \(imp.name). Q Lab har gættet, hvilke kolonner der er hvad. Ret dem, hvis det ser forkert ud.")
@@ -215,9 +216,9 @@ struct ImportMappingForm: View {
                 Picker("Datoformat", selection: $imp.order) { Text("Auto").tag("auto"); Text("D/M").tag("dmy"); Text("M/D").tag("mdy") }
                 Toggle("Vægtene er i pund (omregn til kg)", isOn: $imp.lbs)
             }
-            Section("Forhåndsvisning · \(ok.count) sæt · \(gs.count) træninger") {
+            Section("Forhåndsvisning · \(okv.count) sæt · \(gs.count) træninger") {
                 if ok.isEmpty { Text("Vælg mindst kolonnerne for dato og øvelse.").foregroundStyle(Q.mu) }
-                ForEach(Array(ok.prefix(6).enumerated()), id: \.offset) { _, x in
+                ForEach(Array(okv.prefix(6).enumerated()), id: \.offset) { _, x in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(x.ex).bold()
@@ -231,7 +232,7 @@ struct ImportMappingForm: View {
             }
             Section {
                 Button { _ = store.runImport(imp); store.pendingImport = nil; done() } label: { Label("Importér \(gs.count) træninger", systemImage: "square.and.arrow.down") }
-                    .disabled(ok.isEmpty)
+                    .disabled(gs.isEmpty)
             } footer: {
                 Text("Øvelser med samme navn som dine bliver slået sammen, nye bliver oprettet. Træninger, du allerede har, springes over. Hedder en øvelse noget andet end hos dig, kan du flette dem bagefter under Rediger øvelser.")
             }
@@ -241,6 +242,8 @@ struct ImportMappingForm: View {
         .navigationTitle("Importér")
         .navigationBarTitleDisplayMode(.inline)
     }
+
+    static func valid(_ x: CSVImport.Row) -> Bool { (x.r ?? 0) > 0 || (x.st ?? 0) > 0 || (x.d ?? 0) > 0 }
 
     private func preview(_ x: CSVImport.Row) -> String {
         var s = ""

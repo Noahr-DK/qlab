@@ -93,13 +93,14 @@ extension Store {
 final class CSVImport: ObservableObject {
     struct Field: Identifiable { let id: String; let title: String; let pattern: String; var required = false }
     static let fields: [Field] = [
-        Field(id: "date", title: "Dato / starttid", pattern: "^(date|dato|start|start ?time|starttidspunkt|starttid|workout ?date|datetime|day|tidspunkt|time|timestamp)$", required: true),
-        Field(id: "wname", title: "Træningens navn", pattern: "^(workout ?name|workout|routine|routine ?name|rutine|title|session|træning|træningsnavn)$"),
+        Field(id: "date", title: "Dato / starttid", pattern: "^(date|dato|start|start ?time|start ?date|workout ?start|workout ?start ?time|started|starttidspunkt|starttid|workout ?date|datetime|day|tidspunkt|time|timestamp)$", required: true),
+        Field(id: "wname", title: "Træningens navn", pattern: "^(workout ?name|workout|workout ?title|routine|routine ?name|rutine|title|name|navn|session|træning|træningsnavn)$"),
         Field(id: "ex", title: "Øvelse", pattern: "^(exercise ?name|exercise|exercise ?title|øvelse|øvelsesnavn|movement|lift)$", required: true),
+        Field(id: "cat", title: "Muskelgruppe", pattern: "^(category|kategori|muscle ?group|muscle|body ?part|muskelgruppe)$"),
         Field(id: "w", title: "Vægt", pattern: "^(weight|weight ?kg|weight ?lbs?|vægt|vægt ?kg|kg|lbs?|load)$"),
         Field(id: "r", title: "Reps", pattern: "^(reps|repetitions|gentagelser|rep|reps ?count)$"),
         Field(id: "type", title: "Sæt-type", pattern: "^(set ?type|type|settype|warm ?up|warmup|opvarmning|is ?warmup)$"),
-        Field(id: "end", title: "Sluttid", pattern: "^(end|end ?time|slut|sluttid|sluttidspunkt|finish)$"),
+        Field(id: "end", title: "Sluttid", pattern: "^(end|end ?time|end ?date|workout ?end|workout ?end ?time|ended|slut|sluttid|sluttidspunkt|finish)$"),
         Field(id: "dur", title: "Varighed", pattern: "^(duration|varighed|workout ?duration|length)$"),
         Field(id: "t", title: "Tid pr. sæt (sek.)", pattern: "^(seconds|duration ?seconds|duration ?s|sekunder|time ?seconds|set ?duration)$"),
         Field(id: "dist", title: "Distance (km)", pattern: "^(distance|distance ?km|km|distance ?meters?)$"),
@@ -116,7 +117,7 @@ final class CSVImport: ObservableObject {
     @Published var order = "auto"
     @Published var lbs = false
 
-    struct Row { let ex: String; let t: Double; let wname: String; let end: String; let dur: String; let w: Double?; let r: Double?
+    struct Row { let ex: String; let cat: String; let t: Double; let start: String; let wname: String; let end: String; let dur: String; let w: Double?; let r: Double?
         let type: SetType; let st: Double?; let d: Double?; let rpe: Double?; let note: String; let wnote: String; let bw: Double? }
 
     init?(text: String, name: String) {
@@ -133,6 +134,8 @@ final class CSVImport: ObservableObject {
             }
         }
         lbs = hn.contains { $0.range(of: "lbs?\\b", options: .regularExpression) != nil } && !hn.contains { $0.contains("kg") }
+        // Har filen både start- og sluttid pr. træning (RepCount), er "Duration" tiden pr. sæt.
+        if map["end"] != nil, map["t"] == nil, let i = map["dur"], hn[i] == "duration" { map["t"] = i; map["dur"] = nil }
     }
 
     static func norm(_ h: String) -> String {
@@ -178,7 +181,7 @@ final class CSVImport: ObservableObject {
             var w = Fmt.parse(get(r, "w"))
             if let x = w, lbs { w = (x * 0.45359237 * 100).rounded() / 100 }
             let tv = get(r, "t")
-            return Row(ex: ex, t: t, wname: get(r, "wname"), end: get(r, "end"), dur: get(r, "dur"), w: w, r: Fmt.parse(get(r, "r")),
+            return Row(ex: ex, cat: get(r, "cat"), t: t, start: get(r, "date"), wname: get(r, "wname"), end: get(r, "end"), dur: get(r, "dur"), w: w, r: Fmt.parse(get(r, "r")),
                        type: CSVImport.parseType(get(r, "type")), st: tv.isEmpty ? nil : CSVImport.parseDur(tv), d: Fmt.parse(get(r, "dist")),
                        rpe: Fmt.parse(get(r, "rpe")), note: get(r, "note"), wnote: get(r, "wnote"), bw: Fmt.parse(get(r, "bw")))
         }
@@ -189,7 +192,8 @@ final class CSVImport: ObservableObject {
     func groups(_ list: [Row?]) -> [Group] {
         var g: [String: Group] = [:], keys: [String] = []
         for case let x? in list {
-            let k = "\(Cal.d0(x.t))|\(x.wname)"
+            // Med sluttid i filen har hver træning sin egen starttid – ellers grupperes pr. dag.
+            let k = map["end"] != nil ? "\(x.start)|\(x.wname)" : "\(Cal.d0(x.t))|\(x.wname)"
             var a = g[k] ?? Group(nm: x.wname, t0: x.t, t1: x.t)
             if g[k] == nil { keys.append(k) }
             a.t0 = min(a.t0, x.t); a.t1 = max(a.t1, x.t)
@@ -215,6 +219,33 @@ final class CSVImport: ObservableObject {
         return .n
     }
 
+    private static let rxDur = try? NSRegularExpression(pattern: "(\\d+(?:[.,]\\d+)?)\\s*(hours?|h|timer|time|t|minutes?|minutter|min|m|seconds?|sek|sec|s)\\b")
+    private static var rxCache: [String: NSRegularExpression] = [:]
+    static func rx(_ p: String) -> NSRegularExpression? {
+        if let r = rxCache[p] { return r }
+        let r = try? NSRegularExpression(pattern: p, options: .caseInsensitive)
+        rxCache[p] = r
+        return r
+    }
+    private static let isoFrac: ISO8601DateFormatter = { let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]; return f }()
+    private static let iso: ISO8601DateFormatter = { let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime]; return f }()
+
+    /// Oversætter en muskelgruppe fra en anden app (RepCount, Strong, Hevy …) til Q Labs kategorier.
+    static func mapCat(_ raw: String, _ cats: [Category]) -> String? {
+        let v = raw.lowercased().trimmingCharacters(in: .whitespaces)
+        if v.isEmpty { return nil }
+        if let c = cats.first(where: { $0.name.lowercased() == v || $0.id == v }) { return c.id }
+        let table: [(String, [String])] = [
+            ("bryst", ["chest", "pecs", "pectorals"]), ("ryg", ["back", "lats", "upper back", "lower back", "traps"]),
+            ("skuldre", ["shoulders", "shoulder", "delts", "deltoids"]), ("biceps", ["bicep", "arms"]), ("triceps", ["tricep"]),
+            ("ben", ["legs", "leg", "quads", "quadriceps", "hamstrings", "thighs", "adductors"]), ("baller", ["glutes", "glute", "abductors"]),
+            ("laegge", ["calves", "calf", "lægge"]), ("mave", ["abs", "core", "abdominals", "obliques"]),
+            ("underarme", ["forearms", "forearm"]), ("kardio", ["cardio", "conditioning"]), ("andet", ["other", "full body", "olympic"])
+        ]
+        for (id, names) in table where names.contains(v) { return cats.contains { $0.id == id } ? id : nil }
+        return nil
+    }
+
     static func parseDur(_ s: String) -> Double? {
         let v = s.lowercased().trimmingCharacters(in: .whitespaces)
         if v.isEmpty { return nil }
@@ -224,7 +255,7 @@ final class CSVImport: ObservableObject {
             return p.count == 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]
         }
         var tot = 0.0, hit = false
-        let rx = try? NSRegularExpression(pattern: "(\\d+(?:[.,]\\d+)?)\\s*(hours?|h|timer|time|t|minutes?|minutter|min|m|seconds?|sek|sec|s)\\b")
+        let rx = rxDur
         let ns = v as NSString
         rx?.enumerateMatches(in: v, range: NSRange(location: 0, length: ns.length)) { m, _, _ in
             guard let m else { return }
@@ -241,14 +272,11 @@ final class CSVImport: ObservableObject {
         if s.isEmpty { return nil }
         if s.range(of: "^\\d{10,13}$", options: .regularExpression) != nil, let n = Double(s) { return n < 1e12 ? n * 1000 : n }
         if s.range(of: "T.*(Z|[+-]\\d\\d:?\\d\\d)$", options: .regularExpression) != nil {
-            let f = ISO8601DateFormatter()
-            f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-            if let d = f.date(from: s) { return msOf(d) }
-            f.formatOptions = [.withInternetDateTime]
-            if let d = f.date(from: s) { return msOf(d) }
+            if let d = isoFrac.date(from: s) { return msOf(d) }
+            if let d = iso.date(from: s) { return msOf(d) }
         }
         func groups(_ pattern: String) -> [String]? {
-            guard let rx = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return nil }
+            guard let rx = CSVImport.rx(pattern) else { return nil }
             let ns = s as NSString
             guard let m = rx.firstMatch(in: s, range: NSRange(location: 0, length: ns.length)) else { return nil }
             return (0..<m.numberOfRanges).map { i in m.range(at: i).location == NSNotFound ? "" : ns.substring(with: m.range(at: i)) }
@@ -318,7 +346,7 @@ extension Store {
                 let key = x.ex.lowercased()
                 var e = byName[key]
                 if e == nil {
-                    let ne = Exercise(name: x.ex, cat: CSVImport.guessCat(x.ex), eq: CSVImport.guessEq(x.ex))
+                    let ne = Exercise(name: x.ex, cat: CSVImport.mapCat(x.cat, d.cats) ?? CSVImport.guessCat(x.ex), eq: CSVImport.guessEq(x.ex))
                     d.ex.append(ne); byName[key] = ne; fresh.insert(ne.id); e = ne
                 }
                 guard let ex = e else { continue }
