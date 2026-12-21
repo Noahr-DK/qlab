@@ -60,6 +60,8 @@ find_team() {
     t=$(defaults read com.apple.dt.Xcode "$key" 2>/dev/null | grep -E 'teamID' | head -1 | sed -E 's/.*teamID = "?([A-Z0-9]+)"?;.*/\1/')
     [ -n "$t" ] && { echo "$t"; return; }
   done
+  t=$(grep -hoE 'DEVELOPMENT_TEAM = "?[A-Z0-9]{10}' "$SRC/QLab.xcodeproj/project.pbxproj" 2>/dev/null | head -1 | grep -oE '[A-Z0-9]{10}$')
+  [ -n "$t" ] && { echo "$t"; return; }
   security find-certificate -a -c "Apple Development" -p 2>/dev/null | openssl x509 -noout -subject 2>/dev/null \
     | sed -nE 's/.*OU ?= ?([A-Z0-9]{10}).*/\1/p' | head -1
 }

@@ -7,13 +7,31 @@ clear
 echo "Q Lab – installation"
 echo "--------------------"
 
-if ! xcodebuild -version >/dev/null 2>&1; then
-  echo "✗ Xcode er ikke klar. Installér Xcode fra App Store, åbn den én gang og kør mig igen."; pause; exit 1
+# Find Xcode, også hvis Mac'en står til "Command Line Tools"
+if ! /usr/bin/xcode-select -p 2>/dev/null | grep -q "\.app/"; then
+  for x in /Applications/Xcode.app /Applications/Xcode-beta.app "$HOME/Applications/Xcode.app"; do
+    [ -d "$x/Contents/Developer" ] && { export DEVELOPER_DIR="$x/Contents/Developer"; break; }
+  done
+fi
+if [ -z "${DEVELOPER_DIR:-}" ] && ! /usr/bin/xcode-select -p 2>/dev/null | grep -q "\.app/"; then
+  echo "✗ Jeg kan ikke finde Xcode i Programmer. Installér Xcode fra App Store og kør mig igen."; pause; exit 1
+fi
+
+OUT=$(xcodebuild -version 2>&1)
+if echo "$OUT" | grep -qi "license"; then
+  echo "Xcodes licens skal godkendes. Skriv din Mac-adgangskode (der vises ingen tegn, mens du skriver):"
+  sudo "${DEVELOPER_DIR:-$(xcode-select -p)}/usr/bin/xcodebuild" -license accept || { pause; exit 1; }
+  OUT=$(xcodebuild -version 2>&1)
 fi
 if ! xcodebuild -checkFirstLaunchStatus >/dev/null 2>&1; then
-  echo "✗ Xcode skal åbnes én gang først: accepter licensen og lad den installere iOS-delen."; pause; exit 1
+  echo "Xcode skal lige gøre sig klar første gang. Skriv din Mac-adgangskode, hvis den spørger:"
+  sudo "${DEVELOPER_DIR:-$(xcode-select -p)}/usr/bin/xcodebuild" -runFirstLaunch || { pause; exit 1; }
+  OUT=$(xcodebuild -version 2>&1)
 fi
-echo "✓ $(xcodebuild -version | head -1)"
+if ! echo "$OUT" | grep -q "^Xcode "; then
+  echo "✗ Xcode svarer ikke som forventet:"; echo "$OUT" | head -5; pause; exit 1
+fi
+echo "✓ $(echo "$OUT" | head -1)"
 
 SUPPORT="$HOME/Library/Application Support/QLab"
 mkdir -p "$SUPPORT/src"
@@ -25,13 +43,15 @@ source "$SUPPORT/common.sh"
 TEAM=$(find_team)
 if [ -z "$TEAM" ]; then
   echo "✗ Jeg kan ikke finde dit Apple ID i Xcode."
-  echo "  Åbn Xcode → Settings → Accounts, log ind med dit Apple ID, og kør mig igen."
+  echo "  Åbn Xcode → Settings → Accounts og log ind med dit Apple ID."
+  echo "  Står du allerede dér: åbn App/QLab.xcodeproj, klik QLab → Signing & Capabilities,"
+  echo "  og vælg dit navn (Personal Team) under Team. Luk Xcode og kør mig igen."
   pause; exit 1
 fi
 echo "✓ Apple-team: $TEAM"
 
 UDID=""
-LINE=$(find_iphone)
+LINE=$(find_iphone reachable)
 if [ -z "$LINE" ]; then
   echo "✗ Jeg kan ikke finde din iPhone."
   echo "  Sæt den i Mac'en med kabel, lås den op og tryk 'Stol på'. Kør mig så igen."
@@ -45,9 +65,15 @@ echo
 echo "Bygger Q Lab … (første gang tager det et par minutter)"
 echo "Hvis Mac'en spørger om adgang til din nøglering: skriv din Mac-adgangskode og vælg 'Tillad altid'."
 fresh_profiles
-if ! build_app "id=$UDID"; then
+if ! build_app "id=$UDID" && grep -qiE "is not installed|download and install the platform" "$SUPPORT/build.log"; then
+  echo "Xcode mangler iOS-delen. Henter den nu (flere GB – det kan tage lidt tid) …"
+  xcodebuild -downloadPlatform iOS
+  build_app "id=$UDID"
+fi
+if [ ! -d "$APP" ] || grep -q "BUILD FAILED" "$SUPPORT/build.log"; then
   echo "✗ Bygningen fejlede:"
   grep -E "error:" "$SUPPORT/build.log" | sort -u | head -20
+  grep -q "error:" "$SUPPORT/build.log" || tail -15 "$SUPPORT/build.log"
   if grep -qiE "is not installed|platform.*not.*(installed|found)|Unable to find a destination" "$SUPPORT/build.log"; then
     echo "  → Åbn Xcode → Settings → Components og hent iOS. Kør mig så igen."
   fi
