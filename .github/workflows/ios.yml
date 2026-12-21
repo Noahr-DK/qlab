@@ -1,0 +1,52 @@
+name: iOS build
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          echo "Using $X"
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Upload Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodeproj
+          path: ios/QLab.xcodeproj
+      - name: Build (unsigned)
+        run: |
+          cd ios
+          set +e
+          xcodebuild -project QLab.xcodeproj -scheme QLab -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1
+          status=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log | sort -u | head -150
+          exit $status
+      - name: Package unsigned ipa
+        run: |
+          cd ios/build/Build/Products/Release-iphoneos
+          mkdir -p Payload && cp -R QLab.app Payload/
+          zip -qry "$GITHUB_WORKSPACE/QLab-unsigned.ipa" Payload
+      - name: Upload ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: QLab-unsigned-ipa
+          path: QLab-unsigned.ipa
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ios/build.log
