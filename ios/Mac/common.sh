@@ -26,7 +26,7 @@ find_iphone() {
   rm -f "$json"
   xcrun devicectl list devices --json-output "$json" >/dev/null 2>&1 || return 0
   /usr/bin/python3 - "$json" "${UDID:-}" "$mode" <<'PY'
-import json, sys
+import json, re, sys
 try:
     d = json.load(open(sys.argv[1]))
 except Exception:
@@ -37,7 +37,13 @@ for x in d.get("result", {}).get("devices", []):
     hp = x.get("hardwareProperties") or {}
     dp = x.get("deviceProperties") or {}
     cp = x.get("connectionProperties") or {}
-    if hp.get("platform") != "iOS" or hp.get("reality") == "virtual":
+    udid = hp.get("udid", "") or ""
+    # kun en rigtig iPhone – ingen simulatorer
+    if hp.get("platform") != "iOS" or hp.get("reality") != "physical":
+        continue
+    if re.match(r"^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$", udid):
+        continue
+    if "simulator" in json.dumps(x).lower():
         continue
     if hp.get("deviceType") not in (None, "iPhone"):
         continue

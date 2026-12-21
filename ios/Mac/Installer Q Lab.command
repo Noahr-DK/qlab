@@ -55,7 +55,9 @@ UDID=""
 LINE=$(find_iphone reachable)
 if [ -z "$LINE" ]; then
   echo "✗ Jeg kan ikke finde din iPhone."
-  echo "  Sæt den i Mac'en med kabel, lås den op og tryk 'Stol på'. Kør mig så igen."
+  echo "  Sæt den i Mac'en med kabel, lås den op og tryk 'Stol på'."
+  echo "  Har den lige genstartet for Udviklertilstand: lås den op og tryk 'Slå til' først."
+  echo "  Kør mig så igen."
   pause; exit 1
 fi
 UDID=$(echo "$LINE" | cut -f1); DEVID=$(echo "$LINE" | cut -f2); NAME=$(echo "$LINE" | cut -f3)
