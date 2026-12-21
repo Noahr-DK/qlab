@@ -42,6 +42,7 @@ source "$SUPPORT/common.sh"
 
 TEAM=$(find_team)
 if [ -z "$TEAM" ]; then
+  team_diagnose "$HERE/diagnose.txt"
   echo "✗ Jeg kan ikke finde dit Apple ID i Xcode."
   echo "  Åbn Xcode → Settings → Accounts og log ind med dit Apple ID."
   echo "  Står du allerede dér: åbn App/QLab.xcodeproj, klik QLab → Signing & Capabilities,"
