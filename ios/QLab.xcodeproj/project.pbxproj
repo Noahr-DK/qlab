@@ -1,0 +1,504 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A997E8FEC7AE9CF6EFF94FF /* QLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861501A7D012583108211E41 /* QLabApp.swift */; };
+		0F2665A45CDE6535EF8A4D85 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE793FFE0CA8F82D8491727 /* WorkoutActivityAttributes.swift */; };
+		17E438A3F74AE8C7EA5471DB /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1A1CED37875FB1BCB47505 /* ProfileView.swift */; };
+		306F6EE65AFB69AC00AEDB06 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D1D0E44E71AA69A8C865E2 /* StatsView.swift */; };
+		33F700F270F8B59A246D7253 /* Format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DB3EC317C7846DFF972DE94 /* Format.swift */; };
+		42A41661E57A4A83415D49F2 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE793FFE0CA8F82D8491727 /* WorkoutActivityAttributes.swift */; };
+		562C3762713AF8E2B047A662 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA19204A5ADBD44B610AFDE7 /* Theme.swift */; };
+		572257893E43A289BAB5B522 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB320235A4FFBA4E2534754 /* Analytics.swift */; };
+		6DA9AE9132F441532C12A9BC /* ExercisePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E443AC74CE5E3ECEBFEC568 /* ExercisePicker.swift */; };
+		70E131A473A8AB9FC19D2010 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16610B1AAA285957A15A39DE /* LogView.swift */; };
+		783226BB0559DF6C4A709A33 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 569C718F40F23027AAA8960A /* Assets.xcassets */; };
+		940ED32DA8224C1CEF8D79FE /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D94F31985150E2D89E268A /* Store.swift */; };
+		9592632ADA14E04DE54617E0 /* RoutinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E6CD6E5E68150BF9740C157 /* RoutinesView.swift */; };
+		A5617FA7EB3F07AE417E6F56 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2291977B4CD72087B5F7815E /* Models.swift */; };
+		B9772AAC232CC300A2736F91 /* QLabWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1B5DC2D971CA262720CC65 /* QLabWidgets.swift */; };
+		BA33429CA18878C6FA986E6B /* QLabWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DD80FEE40E77D6350EE32682 /* QLabWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BD1D414A5CF20EF11661C425 /* Services.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18370F9C1EDE153548DA9668 /* Services.swift */; };
+		C2A57B9AC57648C401E9EF87 /* ImportExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A8FAF6D6846A64581C855A5 /* ImportExport.swift */; };
+		CEECDA10192C9F46AEB324FB /* WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49CCEB86E18E862CEEA308F /* WorkoutView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4E87F5E669FB3ED87DCCEB04 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A29754B88228DBF6B22B6631 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B991EAB49EA9DF63C66F626A;
+			remoteInfo = QLabWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F01B0187B8B0F53F31F0EA0C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BA33429CA18878C6FA986E6B /* QLabWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		16610B1AAA285957A15A39DE /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
+		16D94F31985150E2D89E268A /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		18370F9C1EDE153548DA9668 /* Services.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services.swift; sourceTree = "<group>"; };
+		2291977B4CD72087B5F7815E /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		2E1A1CED37875FB1BCB47505 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		2E6CD6E5E68150BF9740C157 /* RoutinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutinesView.swift; sourceTree = "<group>"; };
+		37CA893D34C985552C18858F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3DB3EC317C7846DFF972DE94 /* Format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Format.swift; sourceTree = "<group>"; };
+		3E443AC74CE5E3ECEBFEC568 /* ExercisePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExercisePicker.swift; sourceTree = "<group>"; };
+		569C718F40F23027AAA8960A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5D1B5DC2D971CA262720CC65 /* QLabWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QLabWidgets.swift; sourceTree = "<group>"; };
+		6A8FAF6D6846A64581C855A5 /* ImportExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportExport.swift; sourceTree = "<group>"; };
+		83CD3B5AE8FF02BB0DDBD670 /* QLab.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = QLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		861501A7D012583108211E41 /* QLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QLabApp.swift; sourceTree = "<group>"; };
+		A49CCEB86E18E862CEEA308F /* WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutView.swift; sourceTree = "<group>"; };
+		C920C55C134A0740D8E94AFB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D2D1D0E44E71AA69A8C865E2 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		DD80FEE40E77D6350EE32682 /* QLabWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = QLabWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA19204A5ADBD44B610AFDE7 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		EEB320235A4FFBA4E2534754 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+		FFE793FFE0CA8F82D8491727 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		213B95F8B33EA93E0FC5AC12 = {
+			isa = PBXGroup;
+			children = (
+				637979DC68A44278E629F073 /* QLab */,
+				A02B20B480F22CAF801DF516 /* QLabWidgets */,
+				CC752C2688BAF852F561FA4E /* Shared */,
+				6C1A297FD9ECB7592F8632EC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		637979DC68A44278E629F073 /* QLab */ = {
+			isa = PBXGroup;
+			children = (
+				EEB320235A4FFBA4E2534754 /* Analytics.swift */,
+				569C718F40F23027AAA8960A /* Assets.xcassets */,
+				3E443AC74CE5E3ECEBFEC568 /* ExercisePicker.swift */,
+				3DB3EC317C7846DFF972DE94 /* Format.swift */,
+				6A8FAF6D6846A64581C855A5 /* ImportExport.swift */,
+				C920C55C134A0740D8E94AFB /* Info.plist */,
+				16610B1AAA285957A15A39DE /* LogView.swift */,
+				2291977B4CD72087B5F7815E /* Models.swift */,
+				2E1A1CED37875FB1BCB47505 /* ProfileView.swift */,
+				861501A7D012583108211E41 /* QLabApp.swift */,
+				2E6CD6E5E68150BF9740C157 /* RoutinesView.swift */,
+				18370F9C1EDE153548DA9668 /* Services.swift */,
+				D2D1D0E44E71AA69A8C865E2 /* StatsView.swift */,
+				16D94F31985150E2D89E268A /* Store.swift */,
+				EA19204A5ADBD44B610AFDE7 /* Theme.swift */,
+				A49CCEB86E18E862CEEA308F /* WorkoutView.swift */,
+			);
+			path = QLab;
+			sourceTree = "<group>";
+		};
+		6C1A297FD9ECB7592F8632EC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				83CD3B5AE8FF02BB0DDBD670 /* QLab.app */,
+				DD80FEE40E77D6350EE32682 /* QLabWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A02B20B480F22CAF801DF516 /* QLabWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				37CA893D34C985552C18858F /* Info.plist */,
+				5D1B5DC2D971CA262720CC65 /* QLabWidgets.swift */,
+			);
+			path = QLabWidgets;
+			sourceTree = "<group>";
+		};
+		CC752C2688BAF852F561FA4E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				FFE793FFE0CA8F82D8491727 /* WorkoutActivityAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9FC50CA15308F58E3C251496 /* QLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE66116986058F4EB3AAC04D /* Build configuration list for PBXNativeTarget "QLab" */;
+			buildPhases = (
+				AAB91CD89AF9D2C094130386 /* Sources */,
+				D1E40FCDB1317BB588A920FE /* Resources */,
+				F01B0187B8B0F53F31F0EA0C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B6FE418A5D44313EC583514 /* PBXTargetDependency */,
+			);
+			name = QLab;
+			packageProductDependencies = (
+			);
+			productName = QLab;
+			productReference = 83CD3B5AE8FF02BB0DDBD670 /* QLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B991EAB49EA9DF63C66F626A /* QLabWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9D808951BF947DD16D337F52 /* Build configuration list for PBXNativeTarget "QLabWidgets" */;
+			buildPhases = (
+				348A4451414770436A07E605 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QLabWidgets;
+			packageProductDependencies = (
+			);
+			productName = QLabWidgets;
+			productReference = DD80FEE40E77D6350EE32682 /* QLabWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A29754B88228DBF6B22B6631 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9FC50CA15308F58E3C251496 = {
+						ProvisioningStyle = Automatic;
+					};
+					B991EAB49EA9DF63C66F626A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 80A54EF6446DB05BBF1401F3 /* Build configuration list for PBXProject "QLab" */;
+			developmentRegion = da;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				da,
+			);
+			mainGroup = 213B95F8B33EA93E0FC5AC12;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6C1A297FD9ECB7592F8632EC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9FC50CA15308F58E3C251496 /* QLab */,
+				B991EAB49EA9DF63C66F626A /* QLabWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D1E40FCDB1317BB588A920FE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				783226BB0559DF6C4A709A33 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		348A4451414770436A07E605 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9772AAC232CC300A2736F91 /* QLabWidgets.swift in Sources */,
+				0F2665A45CDE6535EF8A4D85 /* WorkoutActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAB91CD89AF9D2C094130386 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				572257893E43A289BAB5B522 /* Analytics.swift in Sources */,
+				6DA9AE9132F441532C12A9BC /* ExercisePicker.swift in Sources */,
+				33F700F270F8B59A246D7253 /* Format.swift in Sources */,
+				C2A57B9AC57648C401E9EF87 /* ImportExport.swift in Sources */,
+				70E131A473A8AB9FC19D2010 /* LogView.swift in Sources */,
+				A5617FA7EB3F07AE417E6F56 /* Models.swift in Sources */,
+				17E438A3F74AE8C7EA5471DB /* ProfileView.swift in Sources */,
+				0A997E8FEC7AE9CF6EFF94FF /* QLabApp.swift in Sources */,
+				9592632ADA14E04DE54617E0 /* RoutinesView.swift in Sources */,
+				BD1D414A5CF20EF11661C425 /* Services.swift in Sources */,
+				306F6EE65AFB69AC00AEDB06 /* StatsView.swift in Sources */,
+				940ED32DA8224C1CEF8D79FE /* Store.swift in Sources */,
+				562C3762713AF8E2B047A662 /* Theme.swift in Sources */,
+				42A41661E57A4A83415D49F2 /* WorkoutActivityAttributes.swift in Sources */,
+				CEECDA10192C9F46AEB324FB /* WorkoutView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1B6FE418A5D44313EC583514 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B991EAB49EA9DF63C66F626A /* QLabWidgets */;
+			targetProxy = 4E87F5E669FB3ED87DCCEB04 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		23354A635EB5119EA279367D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = QLabWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dk.noahbr.qlab.widgets;
+				PRODUCT_NAME = QLabWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4023C8524077A0FEAA88B2E6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = QLab/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dk.noahbr.qlab;
+				PRODUCT_NAME = QLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4E5DD186A16961CE389894E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		710F457456A74BAAD57371B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		80C242C4FA3A693BFD6A9545 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = QLabWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dk.noahbr.qlab.widgets;
+				PRODUCT_NAME = QLabWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F53586326404AA8A4D2965F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = QLab/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dk.noahbr.qlab;
+				PRODUCT_NAME = QLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		80A54EF6446DB05BBF1401F3 /* Build configuration list for PBXProject "QLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E5DD186A16961CE389894E1 /* Debug */,
+				710F457456A74BAAD57371B7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9D808951BF947DD16D337F52 /* Build configuration list for PBXNativeTarget "QLabWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23354A635EB5119EA279367D /* Debug */,
+				80C242C4FA3A693BFD6A9545 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DE66116986058F4EB3AAC04D /* Build configuration list for PBXNativeTarget "QLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F53586326404AA8A4D2965F4 /* Debug */,
+				4023C8524077A0FEAA88B2E6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A29754B88228DBF6B22B6631 /* Project object */;
+}
