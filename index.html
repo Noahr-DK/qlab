@@ -139,9 +139,6 @@ small{font-size:13px}
 .ss{border-radius:calc(var(--r) + 6px);margin-bottom:12px;padding:0 6px 0;background:linear-gradient(180deg,rgba(255,122,31,.16),rgba(255,122,31,.05));border:1px solid rgba(255,122,31,.3)}
 .ss .ex{margin-bottom:6px}
 .ssh{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:750;color:var(--or2);padding:10px 12px 8px}
-.ssh small{width:100%;font-weight:500;color:var(--mu);font-size:12px}
-.lk{display:flex;align-items:center;justify-content:center;gap:6px;margin:-2px auto 14px;min-height:36px;padding:0 14px;border-radius:18px;color:var(--mu);font-size:13px;font-weight:650;border:1px dashed var(--s3)}
-.lk.un{color:var(--or2);border-color:rgba(255,122,31,.35);margin:0 auto 8px}
 .exh{display:flex;align-items:flex-start;gap:6px;padding:16px 6px 8px 18px}
 .exh .t{flex:1}
 .exh b{display:block;font-size:19px;font-weight:750;line-height:1.25}
@@ -642,10 +639,8 @@ async function startWorkout(rid,fromW){ if(DB.active&&getW(DB.active)){ const k=
  DB.workouts.push(w); DB.active=w.id; save(true); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} nav.stack=[{v:'workout',id:w.id}]; render(true); }
 const blocks=items=>{ const out=[]; items.forEach((it,i)=>{ const l=out[out.length-1]; if(it.group&&l&&l.g===it.group) l.idx.push(i); else out.push({g:it.group||null,idx:[i]}); }); let L=0; for(const b of out){ if(b.g&&b.idx.length>1) b.L=String.fromCharCode(65+L++); } return out; };
 const isSS=(o,i)=>{ const g=o.items[i].group; return !!g&&(o.items[i-1]?.group===g||o.items[i+1]?.group===g); };
-function exList(k,o){ const bl=blocks(o.items), dd=`data-k="${k}" data-id="${o.id}"`; return bl.map((b,bi)=>{ const cards=b.idx.map((i,j)=>exCard(k,o,i,b.L?b.L+(j+1):'')+(b.L&&j<b.idx.length-1?`<button class="lk un" data-a="unlink" ${dd} data-i="${i}">${ic('x',14)} Del supersættet her</button>`:'')).join(''); const blk=b.L?`<div class="ss"><div class="ssh">${ic('link',15)} Supersæt ${b.L}<small>Tag ét sæt af hver øvelse, pausen starter efter den sidste</small></div>${cards}</div>`:cards; return blk+(bi<bl.length-1?`<button class="lk" data-a="link" ${dd} data-i="${b.idx[b.idx.length-1]}">${ic('link',14)} Lav supersæt med næste</button>`:''); }).join(''); }
+function exList(k,o){ return blocks(o.items).map(b=>{ const cards=b.idx.map((i,j)=>exCard(k,o,i,b.L?b.L+(j+1):'')).join(''); return b.L?`<div class="ss"><div class="ssh">${ic('link',15)} Supersæt ${b.L}</div>${cards}</div>`:cards; }).join(''); }
 function linkAt(o,i){ const its=o.items, it=its[i], nx=its[i+1]; if(!it||!nx) return; const g=(isSS(o,i)&&it.group)||(isSS(o,i+1)&&nx.group)||uid(), old=nx.group; if(old&&old!==g&&isSS(o,i+1)) its.forEach(x=>{ if(x.group===old) x.group=g; }); it.group=g; nx.group=g; }
-A.link=d=>{ linkAt(OBJ(d.k,d.id),+d.i); save(); render(); toast('Supersæt lavet'); };
-A.unlink=d=>{ const its=OBJ(d.k,d.id).items, i=+d.i, g=its[i].group; if(!g) return; const after=[], before=[]; for(let j=i+1; its[j]&&its[j].group===g; j++) after.push(its[j]); for(let j=i; j>=0&&its[j].group===g; j--) before.push(its[j]); const ng=after.length>1?uid():null; after.forEach(x=>x.group=ng); if(before.length<2) before.forEach(x=>x.group=null); save(); render(); };
 const OBJ=(k,id)=>k==='w'?getW(id):getR(id);
 function exCard(k,o,i,lab){ const it=o.items[i], e=EX(it.exId), ty=e.type, W=k==='w', act=W&&o.id===DB.active;
  const prev=lastSess(it.exId,W?o.start+1:Infinity,W?o.id:null), wk=prev?prev.sets.filter(work):[];
