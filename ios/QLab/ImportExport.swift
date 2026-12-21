@@ -79,6 +79,19 @@ extension Store {
             func merge<T: Identifiable>(_ a: inout [T], _ b: [T]) where T.ID == String {
                 let have = Set(a.map(\.id)); a.append(contentsOf: b.filter { !have.contains($0.id) })
             }
+            // Øvelser med samme navn er den samme øvelse – også selvom de er lavet på en anden enhed.
+            var src = src
+            let ids = Set(d.ex.map(\.id))
+            let byName = Dictionary(d.ex.map { ($0.name.trimmingCharacters(in: .whitespaces).lowercased(), $0.id) }, uniquingKeysWith: { a, _ in a })
+            var remap: [String: String] = [:]
+            for e in src.ex where !ids.contains(e.id) {
+                if let have = byName[e.name.trimmingCharacters(in: .whitespaces).lowercased()] { remap[e.id] = have }
+            }
+            if !remap.isEmpty {
+                src.ex.removeAll { remap[$0.id] != nil }
+                for i in src.routines.indices { for j in src.routines[i].items.indices { if let n = remap[src.routines[i].items[j].exId] { src.routines[i].items[j].exId = n } } }
+                for i in src.workouts.indices { for j in src.workouts[i].items.indices { if let n = remap[src.workouts[i].items[j].exId] { src.workouts[i].items[j].exId = n } } }
+            }
             merge(&d.cats, src.cats); merge(&d.ex, src.ex); merge(&d.routines, src.routines); merge(&d.splits, src.splits)
             merge(&d.workouts, src.workouts.filter { $0.end != nil }); merge(&d.body, src.body)
             db = d
