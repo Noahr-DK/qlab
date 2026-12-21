@@ -1,0 +1,37 @@
+Q LAB TIL IPHONE
+
+FØRSTE GANG (ca. 10 min)
+1. Installér Xcode fra App Store, åbn den, og log ind med dit Apple ID under
+   Xcode → Settings → Accounts.
+2. Sæt iPhonen i Mac'en med kabel, lås den op og tryk "Stol på".
+3. På iPhonen: Indstillinger → Anonymitet og sikkerhed → Udviklertilstand → slå til (genstarter).
+4. Dobbeltklik på "Installer Q Lab".
+   • Siger macOS, at filen ikke kan åbnes: højreklik → Åbn → Åbn.
+   • Spørger Mac'en om adgang til nøgleringen: skriv din Mac-adgangskode og vælg "Tillad altid".
+   • Viser Mac'en "Baggrundsobjekt tilføjet": det er den automatiske fornyelse. Det er normalt.
+5. På iPhonen: Indstillinger → Generelt → VPN og enhedsadministration → dit Apple ID → Stol på.
+6. Gamle Q Lab (webappen): Profil → Tag backup. Nye Q Lab: Profil → Gendan backup.
+
+FORNYELSE – KØRER AF SIG SELV
+Apps fra en gratis Apple-konto udløber efter 7 dage. Din Mac fornyer Q Lab hver 2. dag,
+helt usynligt: ingen vinduer, ingen beskeder. Det sker kun om aftenen/natten (17–07),
+når Mac'en er tændt, og iPhonen er på samme Wi-Fi. Kun hvis appen er nede på 3 dage tilbage,
+fornyer den også om dagen. Under Profil i appen kan du se, hvornår den udløber.
+
+UNDER EKSAMEN
+Dobbeltklik på "Pause automatik" før eksamen. Så kører der intet i baggrunden og intet bruger
+nettet. Q Lab virker stadig, indtil den udløber. Bagefter: "Start automatik" (eller "Forny nu").
+
+FILERNE
+• Installer Q Lab   Første installation, og når der kommer en ny version.
+• Forny nu          Fornyer med det samme (gyldig 7 dage).
+• Pause automatik   Stopper alt i baggrunden.
+• Start automatik   Slår fornyelsen til igen.
+• App               Selve koden. Den skal ikke røres.
+
+GODT AT VIDE
+Dine træninger ligger kun på iPhonen. Udløber appen, er de der stadig, når den er fornyet.
+Tag alligevel en backup en gang imellem: Profil → Tag backup.
+Finder Mac'en ikke iPhonen over Wi-Fi: Xcode → Window → Devices and Simulators →
+vælg iPhonen → sæt flueben i "Connect via network".
+Log over fornyelser: ~/Library/Application Support/QLab/renew.log

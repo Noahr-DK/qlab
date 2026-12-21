@@ -19,7 +19,7 @@ jobs:
         run: |
           brew install xcodegen
           cd ios && xcodegen generate
-          echo "XPROJ-BEGIN"; tar -czf - QLab.xcodeproj | base64 | sed 's/^/XPROJ:/'; echo "XPROJ-END"
+          echo "XPROJ-BEGIN"; COPYFILE_DISABLE=1 tar -czf - QLab.xcodeproj QLab/Info.plist QLabWidgets/Info.plist | base64 | sed 's/^/XPROJ:/'; echo "XPROJ-END"
       - name: Upload Xcode project
         uses: actions/upload-artifact@v4
         with:
